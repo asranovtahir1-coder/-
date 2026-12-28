@@ -1,0 +1,72 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Питомцы рядом</title>
+<style>
+body{margin:0;font-family:Arial;background:#f7f8f3;color:#193b2d;padding:20px}
+h1{font-size:35px}
+input,select,button{padding:14px;border-radius:12px;border:1px solid #ddd;margin:5px;max-width:100%}
+button{background:#a9daba;color:#174a35;font-weight:bold}
+.card{background:white;padding:18px;border-radius:18px;margin:15px 0}
+nav{display:flex;justify-content:space-around;background:white;padding:15px;position:sticky;bottom:0}
+</style>
+</head>
+<body>
+<h1>🐾 Питомцы рядом</h1>
+<p>Найди своего друга в Кыргызстане!</p>
+<input id="search" placeholder="Кличка или порода">
+<select id="city">
+<option>Бишкек</option>
+<option>Ош</option>
+<option>Каракол</option>
+</select>
+<p>
+<button onclick="filter('Все')">Все</button>
+<button onclick="filter('Собаки')">Собаки</button>
+<button onclick="filter('Кошки')">Кошки</button>
+</p>
+<h2>Объявления</h2>
+<div id="ads"></div>
+<div class="card">
+<h2>Создать объявление</h2>
+<input id="name" placeholder="Кличка животного">
+<input id="breed" placeholder="Порода">
+<select id="type">
+<option>Собаки</option>
+<option>Кошки</option>
+<option>Другие</option>
+</select>
+<textarea id="description" placeholder="Описание"></textarea>
+<button onclick="add()">Опубликовать</button>
+</div>
+<nav>
+<span>☷ Объявления</span>
+<span>＋ Создать</span>
+<span>♡ Избранное</span>
+</nav>
+<script>
+let ads=[];
+let current='Все';
+function filter(t){current=t;show()}
+function add(){
+let n=document.getElementById('name').value;
+let b=document.getElementById('breed').value;
+let t=document.getElementById('type').value;
+let d=document.getElementById('description').value;
+if(!n||!b){alert('Заполни кличку и породу');return}
+ads.push({n,b,t,d});
+show();
+}
+function show(){
+let s=document.getElementById('search').value.toLowerCase();
+document.getElementById('ads').innerHTML=ads.filter(a=>(current==='Все'||a.t===current)&&(a.n+' '+a.b).toLowerCase().includes(s)).map(a=>`<div class="card"><h3>${a.n}</h3><p>${a.b} • ${a.t}</p><p>${a.d}</p></div>`).join('')||'<div class="card">Пока нет объявлений 🐾</div>';
+}
+document.getElementById('search').oninput=show;
+</script>
+</body>
+</html>
+
+HTML
